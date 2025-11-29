@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmation d'inscription</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-light d-flex flex-column justify-content-center align-items-center vh-100">
+
+    <div class="card shadow-lg p-4" style="max-width: 600px; width: 100%;">
+        <div class="card-body text-center">
+            <h2 class="card-title text-success mb-4">🎉 Inscription Réussie !</h2>
+            
+            <p class="fs-5"><strong>Nom :</strong> <span th:text="${participant.nom}"></span></p>
+            <p class="fs-5"><strong>Email :</strong> <span th:text="${participant.email}"></span></p>
+            <p class="fs-5"><strong>Événement :</strong> <span th:text="${participant.evenement.nom}"></span></p>
+            <p class="fs-5"><strong>Date :</strong> <span th:text="${formattedDate}"></span></p>
+
+            <div class="mt-4">
+                <a th:href="@{'/participants/pdf-receipt/' + ${participant.id}}" class="btn btn-outline-success me-2">
+                    📄 Télécharger le reçu PDF
+                </a>
+                <a th:href="@{/events}" class="btn btn-outline-secondary">
+                    🔙 Retour à la liste des événements
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
